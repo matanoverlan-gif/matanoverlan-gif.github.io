@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Канат AI — Маркетолог</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#08080f;--bg2:#0d0d1a;--bg3:#121224;
+  --card:#111120;--card2:#16162a;
+  --p:#7c3aed;--p2:#0ea5e9;--p3:#f59e0b;
+  --grad:linear-gradient(135deg,#7c3aed,#0ea5e9);
+  --border:rgba(124,58,237,.18);
+  --text:#f1f5f9;--muted:#94a3b8;--muted2:#64748b;
+}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;display:flex;flex-direction:column}
+
+/* ── TOP BAR ── */
+.topbar{background:rgba(8,8,15,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 20px;height:58px;display:flex;align-items:center;gap:16px;flex-shrink:0;z-index:100}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem}
+.logo-icon{width:34px;height:34px;background:var(--grad);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 4px 16px rgba(124,58,237,.4)}
+.biz-badge{background:rgba(124,58,237,.12);border:1px solid var(--border);border-radius:50px;padding:4px 14px;font-size:.78rem;color:#a78bfa;font-weight:600}
+.biz-badge span{color:var(--muted);font-weight:400}
+
+/* ── LAYOUT ── */
+.layout{display:flex;flex:1;overflow:hidden}
+
+/* ── SIDEBAR ── */
+.sidebar{width:220px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.sidebar-section{padding:16px 12px 8px;font-size:.65rem;font-weight:700;color:var(--muted2);letter-spacing:.1em;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:1px 8px;border-radius:10px;cursor:pointer;font-size:.84rem;font-weight:500;color:var(--muted);transition:all .15s;border:1px solid transparent}
+.nav-item:hover{background:rgba(124,58,237,.08);color:var(--text)}
+.nav-item.active{background:rgba(124,58,237,.15);color:#a78bfa;border-color:rgba(124,58,237,.25)}
+.nav-item .icon{font-size:1.1rem;width:22px;text-align:center;flex-shrink:0}
+.nav-item .badge{margin-left:auto;background:rgba(124,58,237,.2);color:#a78bfa;font-size:.65rem;padding:1px 7px;border-radius:50px;font-weight:700}
+
+/* ── MAIN ── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+
+/* ── MODULE HEADER ── */
+.mod-header{padding:20px 24px 0;flex-shrink:0}
+.mod-title{font-size:1.3rem;font-weight:800;margin-bottom:4px}
+.mod-sub{font-size:.83rem;color:var(--muted)}
+
+/* ── QUICK ACTIONS ── */
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap;padding:14px 24px 0}
+.qa-btn{background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.2);color:#c4b5fd;padding:6px 14px;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.qa-btn:hover{background:rgba(124,58,237,.22);transform:translateY(-1px)}
+
+/* ── CHAT AREA ── */
+.chat-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;padding:0 24px}
+.chat-area{flex:1;overflow-y:auto;padding:16px 0;display:flex;flex-direction:column;gap:12px}
+.chat-area::-webkit-scrollbar{width:3px}
+.chat-area::-webkit-scrollbar-thumb{background:var(--p);border-radius:4px}
+
+.msg{display:flex;gap:10px;max-width:100%}
+.msg.user{flex-direction:row-reverse}
+.msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;margin-top:2px}
+.msg-avatar.ai{background:var(--grad)}
+.msg-avatar.user{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.msg-bubble{max-width:calc(100% - 120px);padding:12px 16px;border-radius:16px;font-size:.85rem;line-height:1.65;position:relative}
+.msg.ai .msg-bubble{background:var(--card2);border:1px solid var(--border);border-radius:4px 16px 16px 16px}
+.msg.user .msg-bubble{background:var(--grad);border-radius:16px 4px 16px 16px;color:#fff}
+.msg-bubble pre{white-space:pre-wrap;word-break:break-word;font-family:inherit}
+.copy-btn{position:absolute;top:8px;right:8px;background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.2);color:#a78bfa;padding:2px 8px;border-radius:6px;font-size:.68rem;cursor:pointer;opacity:0;transition:opacity .15s}
+.msg-bubble:hover .copy-btn{opacity:1}
+.copy-btn:hover{background:rgba(124,58,237,.3)}
+
+.typing-bubble{background:var(--card2);border:1px solid var(--border);border-radius:4px 16px 16px 16px;padding:12px 16px}
+.typing-dot{display:inline-block;width:7px;height:7px;background:var(--p);border-radius:50%;animation:td .9s infinite;margin:0 2px}
+.typing-dot:nth-child(2){animation-delay:.2s}
+.typing-dot:nth-child(3){animation-delay:.4s}
+@keyframes td{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+
+/* ── INPUT ── */
+.input-wrap{padding:12px 24px 16px;flex-shrink:0}
+.input-box{background:var(--card2);border:1px solid var(--border);border-radius:14px;display:flex;align-items:flex-end;gap:8px;padding:10px 14px;transition:border-color .2s}
+.input-box:focus-within{border-color:rgba(124,58,237,.5)}
+.input-box textarea{flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;font-size:.88rem;resize:none;max-height:120px;line-height:1.5;placeholder-color:var(--muted2)}
+.input-box textarea::placeholder{color:var(--muted2)}
+.send-btn{width:36px;height:36px;border-radius:10px;background:var(--grad);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;box-shadow:0 4px 12px rgba(124,58,237,.4)}
+.send-btn:hover{transform:scale(1.05);box-shadow:0 6px 20px rgba(124,58,237,.6)}
+.send-btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ── STATS BAR ── */
+.stats-bar{display:flex;gap:12px;padding:12px 24px 0;flex-shrink:0}
+.stat-card{background:var(--card2);border:1px solid var(--border);border-radius:12px;padding:12px 16px;flex:1;min-width:0}
+.stat-val{font-size:1.3rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-lbl{font-size:.72rem;color:var(--muted);margin-top:2px}
+
+/* ── TABS within module ── */
+.mod-tabs{display:flex;gap:4px;padding:12px 24px 0;flex-shrink:0}
+.tab-btn{padding:6px 16px;border-radius:50px;font-size:.78rem;font-weight:600;cursor:pointer;border:1px solid var(--border);color:var(--muted);background:transparent;transition:all .15s}
+.tab-btn.active{background:rgba(124,58,237,.15);color:#a78bfa;border-color:rgba(124,58,237,.3)}
+.tab-btn:hover:not(.active){border-color:rgba(124,58,237,.3);color:var(--text)}
+
+@media(max-width:640px){
+  .sidebar{display:none}
+  .stats-bar{display:none}
+  .mod-header{padding:12px 14px 0}
+  .quick-actions{padding:10px 14px 0}
+  .chat-wrap{padding:0 14px}
+  .input-wrap{padding:8px 14px 12px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="logo">
+    <div class="logo-icon">🧠</div>
+    Канат AI — Маркетолог
+  </div>
+  <div class="biz-badge" id="bizBadge">🚗 <span>Рулевой · Чебоксары</span></div>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:6px">
+    <div style="width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80"></div>
+    <span style="font-size:.75rem;color:var(--muted)">ИИ активен</span>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-section">Маркетинг</div>
+    <div class="nav-item active" onclick="switchModule('strategy',this)"><span class="icon">🎯</span> Стратегия</div>
+    <div class="nav-item" onclick="switchModule('content',this)"><span class="icon">📝</span> Контент <span class="badge">VK</span></div>
+    <div class="nav-item" onclick="switchModule('ads',this)"><span class="icon">💰</span> Реклама</div>
+    <div class="nav-item" onclick="switchModule('seo',this)"><span class="icon">🗺️</span> Карты и SEO</div>
+
+    <div class="sidebar-section">Аналитика</div>
+    <div class="nav-item" onclick="switchModule('competitors',this)"><span class="icon">🔍</span> Конкуренты</div>
+    <div class="nav-item" onclick="switchModule('reviews',this)"><span class="icon">⭐</span> Отзывы</div>
+    <div class="nav-item" onclick="switchModule('analytics',this)"><span class="icon">📊</span> Аналитика</div>
+
+    <div class="sidebar-section">Продажи</div>
+    <div class="nav-item" onclick="switchModule('promos',this)"><span class="icon">🎁</span> Акции</div>
+    <div class="nav-item" onclick="switchModule('scripts',this)"><span class="icon">💬</span> Скрипты</div>
+    <div class="nav-item" onclick="switchModule('brand',this)"><span class="icon">✨</span> Бренд</div>
+  </div>
+
+  <!-- MAIN AREA -->
+  <div class="main" id="main">
+
+    <!-- STATS BAR -->
+    <div class="stats-bar">
+      <div class="stat-card"><div class="stat-val">4.8★</div><div class="stat-lbl">Рейтинг Яндекс</div></div>
+      <div class="stat-card"><div class="stat-val">50</div><div class="stat-lbl">Отзывов</div></div>
+      <div class="stat-card"><div class="stat-val">600 ₽</div><div class="stat-lbl">Старт/Генератор</div></div>
+      <div class="stat-card"><div class="stat-val">8 000 ₽</div><div class="stat-lbl">Рулевая рейка</div></div>
+    </div>
+
+    <!-- MODULE HEADER -->
+    <div class="mod-header">
+      <div class="mod-title" id="modTitle">🎯 Маркетинговая стратегия</div>
+      <div class="mod-sub" id="modSub">Разработка стратегии продвижения, позиционирование и рост бизнеса</div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="quick-actions" id="quickActions">
+      <button class="qa-btn" onclick="qa('Разработай полную маркетинговую стратегию для автосервиса Рулевой на 3 месяца с конкретными шагами и бюджетом')">📋 Стратегия на 3 месяца</button>
+      <button class="qa-btn" onclick="qa('Как правильно позиционировать автосервис по ремонту стартеров и генераторов чтобы выделиться среди конкурентов в Чебоксарах?')">🎯 Позиционирование</button>
+      <button class="qa-btn" onclick="qa('Какие каналы продвижения самые эффективные для автосервиса в Чебоксарах и сколько это стоит?')">📡 Каналы продвижения</button>
+      <button class="qa-btn" onclick="qa('Как увеличить средний чек в автосервисе по ремонту стартеров и генераторов? Конкретные методы')">💰 Рост выручки</button>
+      <button class="qa-btn" onclick="qa('Составь план на первый месяц с нуля для активного продвижения автосервиса Рулевой')">🚀 Старт продвижения</button>
+    </div>
+
+    <!-- CHAT -->
+    <div class="chat-wrap">
+      <div class="chat-area" id="chat">
+        <div class="msg ai">
+          <div class="msg-avatar ai">🧠</div>
+          <div class="msg-bubble">
+            <pre>Добро пожаловать! Я ваш ИИ-маркетолог.
+
+📍 Работаю по бизнесу: <b>Рулевой</b> (Стартер/Генератор)
+🏙️ Чебоксары, просп. Горького, 28Б
+⭐ Рейтинг 4.8 · 50 отзывов · Ремонт от 600 ₽
+
+Выберите модуль в левом меню или задайте вопрос. Могу помочь со стратегией, контентом, рекламой, конкурентами и продажами.</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INPUT -->
+    <div class="input-wrap">
+      <div class="input-box">
+        <textarea id="inp" placeholder="Задайте вопрос маркетологу..." rows="1"
+          oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"
+          onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg()}"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMsg()">
+          <svg width="16" height="16" fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── BUSINESS DATA ──────────────────────────────────────────────────────────
+const BIZ = {
+  name: 'Рулевой (Стартер/Генератор)',
+  city: 'Чебоксары',
+  address: 'просп. Максима Горького, 28Б',
+  phone: '+7 (927) 868-20-88',
+  rating: 4.8,
+  reviews: 50,
+  services: 'Ремонт стартеров (600 ₽), ремонт генераторов (600 ₽), заправка кондиционеров (1 500 ₽), ремонт рулевых реек (от 8 000 ₽)',
+  brands: 'Chery, Mercedes-Benz, Toyota, BMW, отечественные авто',
+  usp: 'Предлагают ремонт вместо замены — экономят деньги клиентов. Честный сервис.',
+  payment: 'Карты, QR-код, наличные'
+};
+
+// ── MODULES ────────────────────────────────────────────────────────────────
+const MODULES = {
+  strategy: {
+    title: '🎯 Маркетинговая стратегия',
+    sub: 'Разработка стратегии продвижения, позиционирование и рост бизнеса',
+    system: `Ты опытный маркетинг-стратег для автобизнеса в России. Специализация: малый и средний бизнес, авторынок.
+Помогай разрабатывать стратегии продвижения, определять ЦА, выбирать каналы и планировать рост.
+Давай конкретные планы с цифрами, сроками и бюджетами. Учитывай реалии российского рынка 2025-2026.`,
+    actions: [
+      ['📋 Стратегия на 3 месяца','Разработай полную маркетинговую стратегию для автосервиса Рулевой на 3 месяца с конкретными шагами, каналами и примерным бюджетом'],
+      ['🎯 Позиционирование','Как правильно позиционировать автосервис по ремонту стартеров и генераторов чтобы выделиться среди конкурентов в Чебоксарах?'],
+      ['👥 Целевая аудитория','Опиши портрет целевой аудитории автосервиса Рулевой и как до неё достучаться'],
+      ['💰 Рост выручки','Как увеличить средний чек и частоту визитов в автосервисе? Конкретные методы'],
+      ['🚀 Быстрый старт','Составь план на первый месяц для активного продвижения — что делать прямо сейчас']
+    ]
+  },
+  content: {
+    title: '📝 Контент и соцсети',
+    sub: 'Посты для ВКонтакте, Telegram, Instagram, Stories и Reels',
+    system: `Ты профессиональный SMM-специалист и копирайтер для автобизнеса в России.
+Пишешь цепляющий контент для ВКонтакте, Telegram-каналов, Instagram. Знаешь как писать для аудитории автовладельцев.
+Используй живой язык, конкретные цифры, эмодзи уместно. Каждый пост должен быть готов к публикации без правок.`,
+    actions: [
+      ['📱 Пост ВК','Напиши продающий пост для ВКонтакте о ремонте стартера — живой, с болью клиента и призывом'],
+      ['💬 Пост Telegram','Создай пост для Telegram-канала автосервиса с советом для автовладельцев'],
+      ['📅 Контент-план','Составь контент-план на месяц для ВКонтакте и Telegram — 20 постов с темами и форматами'],
+      ['🎬 Идеи для видео','Придумай 10 идей для коротких видео (Reels/Shorts) об автосервисе которые наберут просмотры'],
+      ['📸 Рубрики','Разработай 5-6 постоянных рубрик для ведения соцсетей автосервиса']
+    ]
+  },
+  ads: {
+    title: '💰 Реклама и таргет',
+    sub: 'ВКонтакте Ads, Яндекс Директ, объявления и офферы',
+    system: `Ты специалист по платному трафику для локального бизнеса в России.
+Знаешь ВКонтакте Ads, Яндекс Директ, настройку таргетинга для автосервисов.
+Пиши готовые тексты объявлений, описывай настройки аудиторий, считай примерный бюджет и ожидаемый результат.`,
+    actions: [
+      ['📢 Объявление ВК','Напиши 3 варианта рекламного объявления для ВКонтакте о ремонте стартеров с разными заголовками'],
+      ['🔍 Яндекс Директ','Составь объявления для Яндекс Директ по ключевым словам — заголовки и тексты'],
+      ['🎯 Настройка таргета','Опиши как настроить таргет ВКонтакте для автосервиса в Чебоксарах — аудитория, интересы, бюджет'],
+      ['💸 Бюджет на рекламу','Какой бюджет нужен для старта рекламы автосервиса и на что его распределить?'],
+      ['📍 Реклама на картах','Как настроить рекламу на Яндекс Картах и 2ГИС чтобы получать звонки?']
+    ]
+  },
+  seo: {
+    title: '🗺️ Яндекс Карты и SEO',
+    sub: 'Оптимизация карточки на Яндекс Картах, 2ГИС, продвижение в поиске',
+    system: `Ты SEO-специалист по локальному продвижению бизнеса в России.
+Знаешь как оптимизировать карточки на Яндекс Картах, 2ГИС, Google Maps.
+Помогаешь с описаниями, ключевыми словами, фото, сбором отзывов. Пишешь готовые тексты для карточек.`,
+    actions: [
+      ['📝 Описание для карты','Напиши SEO-оптимизированное описание для карточки на Яндекс Картах — с ключевыми словами'],
+      ['🔑 Ключевые слова','Составь список ключевых слов для продвижения автосервиса в Чебоксарах в поиске'],
+      ['⭐ Стратегия отзывов','Как правильно собирать отзывы на Яндекс Картах и 2ГИС чтобы поднять рейтинг?'],
+      ['📸 Фото для карты','Какие фотографии нужно добавить в карточку чтобы клиенты чаще звонили?'],
+      ['📍 2ГИС оптимизация','Как заполнить карточку на 2ГИС чтобы попасть в топ выдачи по Чебоксарам?']
+    ]
+  },
+  competitors: {
+    title: '🔍 Анализ конкурентов',
+    sub: 'Анализ рынка, конкурентов, поиск возможностей для роста',
+    system: `Ты аналитик рынка автосервисов в России. Знаешь типичных конкурентов в нише ремонта стартеров/генераторов.
+Анализируй сильные и слабые стороны конкурентов, находи рыночные возможности.
+Давай конкретные рекомендации как обойти конкурентов и занять лидирующую позицию.`,
+    actions: [
+      ['🏆 Анализ конкурентов','Проведи анализ типичных конкурентов автосервиса по ремонту стартеров в Чебоксарах — их слабые места'],
+      ['💎 Преимущества','Какие конкурентные преимущества нужно развивать автосервису Рулевой чтобы быть лучшим?'],
+      ['📊 SWOT-анализ','Проведи SWOT-анализ для автосервиса Рулевой исходя из его специализации'],
+      ['🎯 Незанятые ниши','Какие незанятые ниши есть в авторемонте Чебоксар куда можно зайти?'],
+      ['💰 Ценообразование','Как правильно выстроить ценовую политику чтобы быть конкурентоспособным и зарабатывать?']
+    ]
+  },
+  reviews: {
+    title: '⭐ Работа с отзывами',
+    sub: 'Ответы на отзывы, работа с негативом, рост рейтинга',
+    system: `Ты специалист по репутационному маркетингу и работе с отзывами для автосервисов.
+Пишешь грамотные ответы на позитивные и негативные отзывы. Помогаешь выстроить систему сбора отзывов.
+Ответы должны быть человечными, решать проблему и показывать заботу о клиенте.`,
+    actions: [
+      ['✅ Ответ на позитив','Напиши 5 шаблонов ответов на положительные отзывы для автосервиса — разные и живые'],
+      ['⚠️ Ответ на негатив','Напиши шаблон ответа на негативный отзыв о качестве ремонта — профессионально и с решением'],
+      ['📈 Система сбора','Разработай систему сбора отзывов от клиентов автосервиса — как просить и что говорить'],
+      ['🔥 Кризисный PR','Как реагировать если клиент угрожает написать жалобу или выложить видео — скрипт'],
+      ['⭐ Рост с 4.8 до 5.0','Что нужно сделать чтобы поднять рейтинг с 4.8 до 5.0 на Яндекс Картах?']
+    ]
+  },
+  analytics: {
+    title: '📊 Аналитика и метрики',
+    sub: 'KPI, метрики, отслеживание результатов и ROI рекламы',
+    system: `Ты аналитик маркетинга для малого бизнеса в России. Помогаешь выстроить систему метрик и аналитики.
+Объясняй доступным языком, предлагай инструменты которые не требуют больших бюджетов.
+Давай конкретные таблицы, метрики и способы их отслеживать бесплатно или дёшево.`,
+    actions: [
+      ['📊 Ключевые метрики','Какие метрики должен отслеживать автосервис и как их считать без сложных инструментов?'],
+      ['📱 Яндекс Метрика','Как настроить Яндекс Метрику для сайта/карточки и что смотреть в первую очередь?'],
+      ['💹 ROI рекламы','Как посчитать возврат инвестиций от рекламы для автосервиса? Формулы и примеры'],
+      ['📅 Еженедельный отчёт','Создай шаблон еженедельного маркетингового отчёта для владельца автосервиса'],
+      ['🎯 Цели на месяц','Помоги поставить реалистичные маркетинговые цели на месяц с конкретными числами']
+    ]
+  },
+  promos: {
+    title: '🎁 Акции и спецпредложения',
+    sub: 'Разработка акций, сезонных предложений и программы лояльности',
+    system: `Ты специалист по промо-маркетингу для автосервисов в России.
+Создаёшь акции которые реально работают — привлекают клиентов и не убивают маржу.
+Учитывай сезонность авторемонта, российские праздники, поведение автовладельцев.`,
+    actions: [
+      ['☀️ Летняя акция','Разработай летнюю акцию для автосервиса — кондиционеры, жаркий сезон, привязка к проблемам'],
+      ['🎁 Программа лояльности','Придумай простую программу лояльности для постоянных клиентов автосервиса'],
+      ['📅 Акции на год','Составь календарь акций на весь год с привязкой к сезонам и праздникам'],
+      ['👥 Сарафанное радио','Как стимулировать клиентов приводить друзей? Реферальная программа для автосервиса'],
+      ['⚡ Срочная акция','Придумай акцию которую можно запустить прямо сейчас чтобы получить клиентов на этой неделе']
+    ]
+  },
+  scripts: {
+    title: '💬 Скрипты продаж',
+    sub: 'Скрипты для менеджеров, ответы на возражения, увеличение конверсии',
+    system: `Ты тренер по продажам для автосервисов в России. Знаешь как продавать доп. услуги и работать с возражениями.
+Пиши живые скрипты которые не звучат как робот. Учитывай специфику авторемонта — клиенты часто не разбираются в технике.
+Давай конкретные фразы и диалоги которые можно использовать сразу.`,
+    actions: [
+      ['📞 Скрипт входящего звонка','Напиши скрипт для приёма входящего звонка — от приветствия до записи на ремонт'],
+      ['💰 Продажа доп. услуг','Как предложить клиенту дополнительные услуги чтобы он согласился? Скрипт'],
+      ['❓ Работа с возражениями','Напиши ответы на топ-5 возражений клиентов автосервиса: "дорого", "сделаю сам", "подумаю"'],
+      ['🔄 Возврат клиентов','Скрипт для обзвона клиентов которые давно не обращались — как вернуть без навязчивости'],
+      ['⭐ Просьба об отзыве','Как правильно попросить клиента оставить отзыв после ремонта — скрипт для мастера']
+    ]
+  },
+  brand: {
+    title: '✨ Бренд и имидж',
+    sub: 'Позиционирование бренда, фирменный стиль, репутация',
+    system: `Ты бренд-стратег и имиджмейкер для малого бизнеса в России.
+Помогаешь выстроить сильный локальный бренд без больших бюджетов.
+Давай конкретные рекомендации по визуальному стилю, голосу бренда и репутации.`,
+    actions: [
+      ['🎨 Фирменный стиль','Какой фирменный стиль подойдёт для автосервиса Рулевой — цвета, образ, ощущение?'],
+      ['🗣️ Голос бренда','Опиши как должен общаться бренд Рулевой в соцсетях — тон, стиль, что можно и нельзя'],
+      ['🌟 История бренда','Помоги написать историю бренда Рулевой для страницы ВКонтакте и описания на картах'],
+      ['👔 Дресс-код и атмосфера','Как создать правильную атмосферу в автосервисе чтобы клиенты возвращались?'],
+      ['🏆 Экспертный статус','Как позиционировать Рулевой как эксперта №1 по стартерам и генераторам в Чебоксарах?']
+    ]
+  }
+};
+
+// ── STATE ──────────────────────────────────────────────────────────────────
+let currentModule = 'strategy';
+let history = [];
+let busy = false;
+
+// ── SYSTEM PROMPT ──────────────────────────────────────────────────────────
+function buildSystem(moduleKey) {
+  const mod = MODULES[moduleKey];
+  return `${mod.system}
+
+ДАННЫЕ БИЗНЕСА (используй всегда):
+• Название: ${BIZ.name}
+• Город: ${BIZ.city}, ${BIZ.address}
+• Телефон: ${BIZ.phone}
+• Рейтинг: ${BIZ.rating}★ (${BIZ.reviews} отзывов на Яндекс Картах)
+• Услуги и цены: ${BIZ.services}
+• Марки авто: ${BIZ.brands}
+• Главное преимущество: ${BIZ.usp}
+• Оплата: ${BIZ.payment}
+
+ПРАВИЛА:
+— Отвечай только на русском языке
+— Давай конкретные, готовые к использованию материалы
+— Используй данные бизнеса в своих рекомендациях
+— Учитывай реалии России, Поволжья, малых городов`;
+}
+
+// ── SWITCH MODULE ──────────────────────────────────────────────────────────
+function switchModule(key, el) {
+  currentModule = key;
+  history = [];
+  const mod = MODULES[key];
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  el.classList.add('active');
+
+  document.getElementById('modTitle').textContent = mod.title;
+  document.getElementById('modSub').textContent = mod.sub;
+
+  // Rebuild quick actions
+  const qa = document.getElementById('quickActions');
+  qa.innerHTML = mod.actions.map(([label, prompt]) =>
+    `<button class="qa-btn" onclick="qa(${JSON.stringify(prompt)})">${label}</button>`
+  ).join('');
+
+  // Clear chat
+  const chat = document.getElementById('chat');
+  chat.innerHTML = `
+    <div class="msg ai">
+      <div class="msg-avatar ai">🧠</div>
+      <div class="msg-bubble">
+        <pre>Модуль <b>${mod.title}</b> активирован.\n\nГотов помочь с ${mod.sub.toLowerCase()}.\nВыберите задачу выше или напишите свой вопрос.</pre>
+      </div>
+    </div>`;
+}
+
+// ── QUICK ACTION ──────────────────────────────────────────────────────────
+function qa(text) {
+  document.getElementById('inp').value = text;
+  sendMsg();
+}
+
+// ── SEND MESSAGE ──────────────────────────────────────────────────────────
+async function sendMsg() {
+  if (busy) return;
+  const inp = document.getElementById('inp');
+  const text = inp.value.trim();
+  if (!text) return;
+
+  inp.value = '';
+  inp.style.height = 'auto';
+  busy = true;
+  document.getElementById('sendBtn').disabled = true;
+
+  // User bubble
+  const chat = document.getElementById('chat');
+  const userDiv = document.createElement('div');
+  userDiv.className = 'msg user';
+  userDiv.innerHTML = `<div class="msg-avatar user">👤</div><div class="msg-bubble">${text}</div>`;
+  chat.appendChild(userDiv);
+
+  // Typing
+  const typingDiv = document.createElement('div');
+  typingDiv.className = 'msg ai';
+  typingDiv.id = 'typing';
+  typingDiv.innerHTML = `<div class="msg-avatar ai">🧠</div>
+    <div class="typing-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div>`;
+  chat.appendChild(typingDiv);
+  chat.scrollTop = chat.scrollHeight;
+
+  history.push({role:'user', content: text});
+
+  try {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        config: {
+          agentName: 'ИИ-Маркетолог',
+          companyName: BIZ.name,
+          companyActivity: `Автосервис в Чебоксарах. ${BIZ.services}`,
+          style: '3',
+          language: 'RU',
+          task: 'consult',
+          scenarios: [],
+          knowledge: buildSystem(currentModule)
+        },
+        message: text,
+        history: history.slice(-12),
+        isFirst: false
+      })
+    });
+    const data = await res.json();
+    const answer = data.answer || 'Нет ответа';
+
+    document.getElementById('typing')?.remove();
+
+    const aiDiv = document.createElement('div');
+    aiDiv.className = 'msg ai';
+    aiDiv.innerHTML = `
+      <div class="msg-avatar ai">🧠</div>
+      <div class="msg-bubble">
+        <pre>${answer}</pre>
+        <button class="copy-btn" onclick="copyText(this, ${JSON.stringify(answer)})">📋 Копировать</button>
+      </div>`;
+    chat.appendChild(aiDiv);
+    chat.scrollTop = chat.scrollHeight;
+
+    history.push({role:'assistant', content: answer});
+  } catch(e) {
+    document.getElementById('typing')?.remove();
+    const errDiv = document.createElement('div');
+    errDiv.className = 'msg ai';
+    errDiv.innerHTML = `<div class="msg-avatar ai">🧠</div><div class="msg-bubble">Ошибка соединения. Попробуйте ещё раз.</div>`;
+    chat.appendChild(errDiv);
+  }
+
+  busy = false;
+  document.getElementById('sendBtn').disabled = false;
+  document.getElementById('inp').focus();
+}
+
+function copyText(btn, text) {
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = '✅ Скопировано';
+    setTimeout(() => btn.textContent = '📋 Копировать', 2000);
+  });
+}
+</script>
+</body>
+</html>
